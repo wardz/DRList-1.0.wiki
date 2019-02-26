@@ -1,4 +1,4 @@
-**How long it takes for a DR to expire, ```DRList:GetResetTime()```:**
+**How long it takes for a DR to expire, ```DRList:GetResetTime(category)```:**
 - For Retail, 18s after debuff has broken.
 - For Classic, 15-20s after debuff has broken. (first server batch tick after 15s have passed)
 - For Knockback category, 10 seconds after spell hit.
