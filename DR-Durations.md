@@ -1,3 +1,8 @@
+How long it takes for a DR to expire:
+- For Retail, 18s after debuff has broken.
+- For Classic, 15-20s after debuff has broken. (first server batch tick after 15s have passed)
+- For Knockback category, 10 seconds after spell hit.
+
 Successive diminished durations:
 - Taunt decreases by 35% and is immune at 5th application. _(1.0, 0.65, 0.42, 0.27, 0)_
 - Knockback is immediately immune after first application. _(1.0, 0)_
