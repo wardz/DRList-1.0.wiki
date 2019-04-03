@@ -1,5 +1,5 @@
 These are all the unlocalized DR categories used for API functions in DRList-1.0. (Case sensitive)   
-You may find localized categories using ```DRList:GetCategoryLocalization(cat)``` or ```DRList.categoryNames[gameExpansion]```.  
+You may find localized categories using ```DRList:GetCategoryLocalization('category')``` or ```DRList.categoryNames[gameExpansion]['category']```.  
 
 ## Categories for Retail WoW
 * disorient
