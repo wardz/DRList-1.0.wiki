@@ -14,22 +14,20 @@ For a list of localized categories instead, see [here.](https://wow.curseforge.c
 * knockback
 
 ## (WIP) Categories for Classic WoW
-* disorient
 * incapacitate
-* silence
 * stun
 * root
-* disarm
+* disarm (unverified)
 * charge
-* cheap_shot
+* opener_stun (Cheap Shot/Pounce, unverified)
 * short_stun
 * fear
-* horror
+* horror (unverified)
 * mind_control
 * short_root
 * scatter_shot
-* hibernate
 * frost_shock
+* entrapment (unverified)
 
 ## PvE Categories for Retail WoW
 Note that this is only for mobs, player pets have DR on all categories.  
@@ -39,7 +37,10 @@ Also taunt, root & cyclone only have DR against special mobs. (See ```UnitClassi
 * root
 * cyclone
 
-## Knockback Notes
+## PvE Categories for Classic WoW
+* stun
+
+## Knockback Notes (Retail)
 * Knockback category is experimental.
 * Only multi target knockbacks have a DR.
 * DR duration for knockbacks are 10s instead of 18s and is immediately immune after first DR.
