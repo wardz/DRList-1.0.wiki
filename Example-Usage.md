@@ -1,3 +1,6 @@
+See [here](https://wardz.github.io/DRList-1.0/) for API documentation.
+----
+
 **addon/addon.toc**
 
 ```
