@@ -20,11 +20,11 @@ For a list of localized categories instead, see [here.](https://wow.curseforge.c
 * disarm (unverified)
 * charge
 * opener_stun (Cheap Shot/Pounce, unverified)
-* short_stun
+* random_stun (from procs)
+* random_root
 * fear
-* horror (unverified)
+* death_coil (unverified)
 * mind_control
-* short_root
 * scatter_shot
 * frost_shock
 * entrapment (unverified)
