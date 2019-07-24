@@ -16,6 +16,7 @@ For a list of localized categories instead, see [here.](https://wow.curseforge.c
 ## (WIP) Categories for Classic WoW
 * incapacitate
 * stun
+* silence (unverified)
 * root
 * disarm (unverified)
 * charge
