@@ -18,17 +18,11 @@ For a list of localized categories instead, see [here.](https://wow.curseforge.c
 * stun
 * silence (unverified)
 * root
-* disarm (unverified)
-* charge
-* opener_stun (Cheap Shot/Pounce, unverified)
 * random_stun (from procs)
-* random_root
+* random_root (unverified)
 * fear
-* death_coil (unverified)
 * mind_control
-* scatter_shot
 * frost_shock
-* entrapment (unverified)
 
 ## PvE Categories for Retail WoW
 Note that this is only for mobs, player pets have DR on all categories.  
