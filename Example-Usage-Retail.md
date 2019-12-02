@@ -51,12 +51,3 @@ addon:SetScript("OnEvent", function(self, event)
     end
 end)
 ```
-
-For slightly better performance you can also index the spell list table directly.
-```lua
-local DRList = LibStub("DRList-1.0") -- store these somewhere outside the function
-local spellList = DRList:GetSpells()
-
--- DRList:GetCategoryBySpellID(spellID) can now be replaced with:
-local category = spellList[spellID]
-```
