@@ -13,14 +13,14 @@ See `DRList-1.0/Spells.lua` for the actual DR spell data.
 * root
 * disarm
 * taunt
-* knockback (inaccurate)
+* knockback
 
 ## Categories for Classic WoW
 
 * incapacitate
 * stun
 * root
-* random_stun (from procs)
+* random_stun
 * random_root
 * fear
 * mind_control
