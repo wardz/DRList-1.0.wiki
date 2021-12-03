@@ -1,7 +1,8 @@
 These are all the unlocalized DR categories used for API functions in DRList-1.0. (Case sensitive)   
-You may retrieve localized categories using ```DRList:GetCategoryLocalization('categoryName')``` or ```DRList.categoryNames[gameExpansion]['categoryName']```.  
+You may retrieve localized categories using `DRList:GetCategoryLocalization('categoryName')` or `DRList.categoryNames[gameExpansion]['categoryName']`.  
   
-For a list of localized categories instead, see [here.](https://www.curseforge.com/wow/addons/drlist-1-0/localization)
+For a list of localized categories instead, see [here.](https://www.curseforge.com/wow/addons/drlist-1-0/localization)  
+See `DRList-1.0/Spells.lua` for the actual DR spell data.
 
 ## Categories for Retail WoW
 
@@ -70,4 +71,4 @@ Meanwhile normal mobs have DR only to the following categories below:
 * Knockback category is experimental.
 * Only multi target knockbacks have a DR.
 * DR duration for knockbacks are 10s instead of 18s and is immediately immune after first DR.
-* These may only be tracked on first ```SPELL_AURA_APPLIED```, except for _Ursol's Vortex_ which may only be tracked on ```SPELL_AURA_REFRESH``` or second ```SPELL_AURA_APPLIED``` triggered within 10s.
+* These may only be tracked on first `SPELL_AURA_APPLIED`, except for _Ursol's Vortex_ which may only be tracked on `SPELL_AURA_REFRESH` or second `SPELL_AURA_APPLIED` triggered within 10s.
