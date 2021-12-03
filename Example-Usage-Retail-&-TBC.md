@@ -22,6 +22,7 @@ local DRList = LibStub("DRList-1.0")
 local addon = CreateFrame("Frame")
 addon:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
 addon:SetScript("OnEvent", function(self, event)
+    -- Note: order of variables here might change
     local _, eventType, _, _, _, _, _, destGUID, _, destFlags, _, spellID, _, _, auraType = CombatLogGetCurrentEventInfo()
 
     -- Check all debuffs found in the combat log
