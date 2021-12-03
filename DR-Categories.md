@@ -1,9 +1,10 @@
 These are all the unlocalized DR categories used for API functions in DRList-1.0. (Case sensitive)   
 You may retrieve localized categories using ```DRList:GetCategoryLocalization('categoryName')``` or ```DRList.categoryNames[gameExpansion]['categoryName']```.  
-
+  
 For a list of localized categories instead, see [here.](https://www.curseforge.com/wow/addons/drlist-1-0/localization)
 
 ## Categories for Retail WoW
+
 * disorient
 * incapacitate
 * silence
@@ -11,31 +12,61 @@ For a list of localized categories instead, see [here.](https://www.curseforge.c
 * root
 * disarm
 * taunt
-* knockback
+* knockback (inaccurate)
 
-## (WIP) Categories for Classic WoW
+## Categories for Classic WoW
+
 * incapacitate
 * stun
-* silence (unverified)
 * root
 * random_stun (from procs)
-* random_root (unverified)
+* random_root
 * fear
 * mind_control
 * frost_shock
+* kidney_shot
+
+## Categories for TBC WoW
+
+* disorient
+* incapacitate
+* stun
+* root
+* random_stun
+* random_root
+* disarm
+* sleep
+* fear
+* mind_control
+* kidney_shot
+* death_coil
+* unstable_affliction
+* scatter_shot
+
 
 ## PvE Categories for Retail WoW
-Note that this is only for mobs, player pets have DR on all categories.  
-Also taunt, root & cyclone only have DR against special mobs. (See ```UnitClassification()``` and ```UnitIsQuestBoss()```)  
+
+Note that this is only for mobs, player pets have DR on all categories as usual.  
+As of BfA, all categories are now on DR against quest and elite/rare mobs. (See `UnitClassification()` and `UnitIsQuestBoss()`)
+Meanwhile normal mobs have DR only to the following categories below:
+
 * taunt
 * stun
 * root
-* cyclone
 
 ## PvE Categories for Classic WoW
+
 * stun
+* kidney_shot
+
+## PvE Categories for TBC WoW
+
+* stun
+* kidney_shot
+* random_stun
 
 ## Knockback Notes (Retail)
+
 * Knockback category is experimental.
 * Only multi target knockbacks have a DR.
 * DR duration for knockbacks are 10s instead of 18s and is immediately immune after first DR.
