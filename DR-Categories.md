@@ -36,13 +36,14 @@ See `DRList-1.0/Spells.lua` for the actual DR spell data.
 * random_stun
 * random_root
 * disarm
-* sleep
 * fear
+* scatter
 * mind_control
 * kidney_shot
 * death_coil
 * unstable_affliction
-* scatter_shot
+* chastise
+* counterattack
 
 
 ## PvE Categories for Retail WoW
@@ -69,6 +70,5 @@ Meanwhile normal mobs have DR only to the following categories below:
 ## Knockback Notes (Retail)
 
 * Knockback category is experimental.
-* Only multi target knockbacks have a DR.
 * DR duration for knockbacks are 10s instead of 18s and is immediately immune after first DR.
 * These may only be tracked on first `SPELL_AURA_APPLIED`, except for _Ursol's Vortex_ which may only be tracked on `SPELL_AURA_REFRESH` or second `SPELL_AURA_APPLIED` triggered within 10s.
