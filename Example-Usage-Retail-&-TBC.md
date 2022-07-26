@@ -34,7 +34,7 @@ addon:SetScript("OnEvent", function(self, event)
         -- knockback category is experimental, you can keep it if you want but it is not that accurate.
 
         -- Check if unit that got Crowd Control aura is a player
-        -- You might also want to check if it's hostile or not depending on your needs
+        -- You might also want to check if it's a pet / hostile / friendly unit depending on your needs
         -- https://wow.gamepedia.com/UnitFlag
         local isPlayer = bit.band(destFlags, COMBATLOG_OBJECT_TYPE_PLAYER) ~= 0
         if not isPlayer then return end
