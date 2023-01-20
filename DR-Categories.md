@@ -72,7 +72,6 @@ Meanwhile normal mobs have DR only to the following categories below:
 
 * taunt
 * stun
-* root
 
 ## PvE Categories for Classic WoW
 
@@ -90,7 +89,7 @@ Meanwhile normal mobs have DR only to the following categories below:
 * stun
 * opener_stuun
 * random_stun
-* taunt
+* taunt ?
 
 ## Knockback Notes (Retail)
 
