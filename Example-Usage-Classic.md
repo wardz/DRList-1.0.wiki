@@ -1,7 +1,7 @@
 See [here](https://wardz.github.io/DRList-1.0/) for API documentation.
 ----
 
-# EDIT: After Classic Era patch 1.15.0 this page is obsolete. See this page [here](https://github.com/wardz/DRList-1.0/wiki/Example-Usage-Retail-&-TBC) instead.
+# EDIT: After Classic Era patch 1.15.0 this page is obsolete. See this page [here](https://github.com/wardz/DRList-1.0/wiki/Example-Usage) instead.
 
 **addon/addon.toc**
 
