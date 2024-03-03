@@ -29,7 +29,7 @@ addon:SetScript("OnEvent", function(self, event)
     if auraType == "DEBUFF" then
         -- Get the DR category or exit immediately if spell/debuff doesn't have a DR
         -- This is the unlocalized category name, used for API functions.
-        local category = DRList:GetCategoryBySpellID(spellID)
+        local category = DRList:GetCategoryBySpellID(spellID) -- Equivalent to 'DRList.spellList[spellID]'
         if not category or category == "knockback" then return end
         -- knockback category is experimental, you can keep it if you want but it is not that accurate.
 
