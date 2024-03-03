@@ -95,7 +95,6 @@ Meanwhile normal mobs have DR only to the following categories below:
 
 * Knockback category is experimental.
 * DR duration for knockbacks are 10s instead of 18s and is immediately immune after first DR.
-* These may only be tracked on first `SPELL_AURA_APPLIED`, except for _Ursol's Vortex_ which may only be tracked on `SPELL_AURA_REFRESH` or second `SPELL_AURA_APPLIED` triggered within 10s.
 
 ## Taunt Notes (Retail / Wotlk)
 
