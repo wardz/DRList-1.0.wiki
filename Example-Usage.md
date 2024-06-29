@@ -4,7 +4,7 @@
 ## Interface: 80200
 ## Title: Your AddOn
 
-libs/DRList-1.0/libs/LibStub/LibStub.lua # Only needed if LibStub is not already included
+libs/DRList-1.0/libs/LibStub/LibStub.lua # Only needed if LibStub is not already embedded
 libs/DRList-1.0/DRList-1.0.xml
 
 addon.lua
