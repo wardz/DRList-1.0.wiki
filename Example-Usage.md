@@ -46,7 +46,7 @@ addon:SetScript("OnEvent", function(self, event)
             -- the current DR status (immune, half, etc), @see DRLib:GetNextDR().
 
             StartYourTimer(category, destGUID)
-            if sharedCategories do
+            if sharedCategories do -- See issue #19 or 1.5.0 changelogs
                 for i = 2, #sharedCategories do
                     StartYourTimer(sharedCategories[#i], destGUID)
                 end
