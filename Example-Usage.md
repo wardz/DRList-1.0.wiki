@@ -1,18 +1,16 @@
-See [here](https://wardz.github.io/DRList-1.0/) for API documentation.
-----
-
-**addon/addon.toc**
+**addon.toc**
 
 ```
 ## Interface: 80200
-## Title: addon
+## Title: Your AddOn
+
 libs/DRList-1.0/libs/LibStub/LibStub.lua # Only needed if LibStub is not already included
 libs/DRList-1.0/DRList-1.0.xml
 
 addon.lua
 ```
 
-**addon/addon.lua**
+**addon.lua**
 
 ```lua
 -- Get lib instance.
@@ -22,24 +20,21 @@ local DRList = LibStub("DRList-1.0")
 local addon = CreateFrame("Frame")
 addon:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
 addon:SetScript("OnEvent", function(self, event)
-    -- Note: order of variables here might change
     local _, eventType, _, _, _, _, _, destGUID, _, destFlags, _, spellID, _, _, auraType = CombatLogGetCurrentEventInfo()
 
     -- Check all debuffs found in the combat log
     if auraType == "DEBUFF" then
-        -- Get the DR category or exit immediately if spell/debuff doesn't have a DR
-        -- This is the unlocalized category name, used for API functions.
-        local category = DRList:GetCategoryBySpellID(spellID) -- Equivalent to 'DRList.spellList[spellID]'
-        if not category or category == "knockback" then return end
-        -- knockback category is experimental, you can keep it if you want but it is not that accurate.
+        -- Get the DR category or exit immediately if current debuff doesn't have a DR
+        -- (This is the unlocalized DR category name, used for API functions)
+        local category, sharedCategories = DRList:GetCategoryBySpellID(spellID)
+        if not category then return end
 
-        -- Check if unit that got Crowd Control aura is a player
+        -- Check if unit that got DR debuff is a player
         -- You might also want to check if it's a pet / hostile / friendly unit depending on your needs
-        -- https://wow.gamepedia.com/UnitFlag
         local isPlayer = bit.band(destFlags, COMBATLOG_OBJECT_TYPE_PLAYER) ~= 0
         if not isPlayer then return end
 
-        -- CC aura has faded or refreshed, DR starts
+        -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
             -- Store some data relative to destGUID, do your stuff, etc, then make sure to wipe it after 18s (@see DRList:GetResetTime())
             -- If you want to track target, focus etc you need to also keep track of every guid so that data
@@ -49,6 +44,13 @@ addon:SetScript("OnEvent", function(self, event)
             --
             -- You probably also want to track how many times the DR has been triggered for a guid so you can get
             -- the current DR status (immune, half, etc), @see DRLib:GetNextDR().
+
+            StartYourTimer(category)
+            if sharedCategories do
+                for i = 2, #sharedCategories do
+                    StartYourTimer(sharedCategories[#i])
+                end
+            end
         end
     end
 end)
