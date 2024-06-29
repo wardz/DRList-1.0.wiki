@@ -45,10 +45,10 @@ addon:SetScript("OnEvent", function(self, event)
             -- You probably also want to track how many times the DR has been triggered for a guid so you can get
             -- the current DR status (immune, half, etc), @see DRLib:GetNextDR().
 
-            StartYourTimer(category)
+            StartYourTimer(category, destGUID)
             if sharedCategories do
                 for i = 2, #sharedCategories do
-                    StartYourTimer(sharedCategories[#i])
+                    StartYourTimer(sharedCategories[#i], destGUID)
                 end
             end
         end
