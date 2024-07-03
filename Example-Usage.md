@@ -32,7 +32,9 @@ local function StartDRTimer(category, unitGUID)
     data.diminished = DRList:GetNextDR((data.diminished or 0) + 1, category)
 
     -- Do your stuff here, show a frame, etc.
-    -- trackedPlayers[unitGUID] can now be referenced in future unit events. (Make sure too check expirationTime)
+    --
+    -- trackedPlayers[unitGUID] can now be referenced in future unit events.
+    -- Make sure too check expirationTime, any expired tables should be deleted.
 end
 
 -- Register a combat log event handler
