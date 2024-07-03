@@ -36,17 +36,28 @@ addon:SetScript("OnEvent", function(self, event)
 
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
-            -- Store some data relative to destGUID, do your stuff, etc, then make sure to wipe it all after 18s (@see DRList:GetResetTime())
-            -- You probably also want to store how many times the DR has been triggered for a guid so you can get
-            -- the current DR status (immune, half, etc), @see DRLib:GetNextDR().
 
-            StartYourTimer(category, destGUID)
-            if sharedCategories do -- See issue #19 or 1.5.0 changelogs
-                for i = 2, #sharedCategories do
-                    StartYourTimer(sharedCategories[#i], destGUID)
-                end
+            -- Store some data relative to destGUID, do your stuff, etc, then make sure to wipe it after 18s (@see DRList:GetResetTime())
+            local categories = sharedCategories or { category }
+            for i = 1, #categories do
+                -- Recommended table structure for storing data: trackedUnits[destGUID][category] = {}
+                --
+                -- local data = trackedUnits[destGUID][category]
+                -- data.expiration = GetTime() + DRList:GetResetTime(category)
+                -- data.diminished = DRList:GetNextDR((data.diminished or 0) + 1, category)
+                --
+                -- You can then check if trackedUnits[destGUID] exists and iterate through it in other unit events.
+                -- Make sure to then check "GetTime() >= data.expiration" to see if the DR data has expired.
+
+                -- local unitID = UnitTokenFromGUID(destGUID)
+                StartYourDRTimer(categories[#i], destGUID)
             end
         end
+    end
+
+    if eventType == "UNIT_DIED" then
+        -- Delete any stored DR data for destGUID. (E.g trackedUnits[destGUID] = nil)
+        -- You probably also want to delete all DRs on loading screens. (PLAYER_ENTERING_WORLD)
     end
 end)
 ```
