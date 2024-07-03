@@ -16,6 +16,15 @@ addon.lua
 -- Get lib instance.
 local DRList = LibStub("DRList-1.0")
 
+local function StartDRTimer(drCategory, unitGUID)
+    -- Store some data relative to unitGUID, do your stuff, etc, then make sure to reset it after 18s (@see DRList:GetResetTime())
+    -- Recommended table structure for storing data: trackedUnits[unitGUID][drCategory] = {}
+    --
+    -- local data = trackedUnits[unitGUID][drCategory]
+    -- data.expirationTime = GetTime() + DRList:GetResetTime(drCategory)
+    -- data.diminished = DRList:GetNextDR((data.diminished or 0) + 1, drCategory)
+end
+
 -- Register a combat log event handler
 local addon = CreateFrame("Frame")
 addon:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
@@ -36,28 +45,17 @@ addon:SetScript("OnEvent", function(self, event)
 
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
-
-            -- Store some data relative to destGUID, do your stuff, etc, then make sure to wipe it after 18s (@see DRList:GetResetTime())
             local categories = sharedCategories or { category }
             for i = 1, #categories do
-                -- Recommended table structure for storing data: trackedUnits[destGUID][category] = {}
-                --
-                -- local data = trackedUnits[destGUID][category]
-                -- data.expiration = GetTime() + DRList:GetResetTime(category)
-                -- data.diminished = DRList:GetNextDR((data.diminished or 0) + 1, category)
-                --
-                -- You can then check if trackedUnits[destGUID] exists and iterate through it in other unit events.
-                -- Make sure to then check "GetTime() >= data.expiration" to see if the DR data has expired.
-
                 -- local unitID = UnitTokenFromGUID(destGUID)
-                StartYourDRTimer(categories[#i], destGUID)
+                StartDRTimer(categories[#i], destGUID)
             end
         end
     end
 
     if eventType == "UNIT_DIED" then
         -- Delete any stored DR data for destGUID. (E.g trackedUnits[destGUID] = nil)
-        -- You probably also want to delete all DRs on loading screens. (PLAYER_ENTERING_WORLD)
+        -- You probably also want to wipe all data on loading screens (PLAYER_ENTERING_WORLD).
     end
 end)
 ```
