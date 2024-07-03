@@ -61,3 +61,5 @@ addon:SetScript("OnEvent", function(self, event)
     end
 end)
 ```
+
+The above is only pseudo code to quickly show how the lib is intended to be used. For full real world usage examples see Gladdy Classic, GladiusEx, Diminish or TellMeWhen. 
