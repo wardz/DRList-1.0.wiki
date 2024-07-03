@@ -36,13 +36,8 @@ addon:SetScript("OnEvent", function(self, event)
 
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
-            -- Store some data relative to destGUID, do your stuff, etc, then make sure to wipe it after 18s (@see DRList:GetResetTime())
-            -- If you want to track target, focus etc you need to also keep track of every guid so that data
-            -- is not overwritten or reset on target lost/switched. For static units such as arena123, you
-            -- can usually just reset their guids on PLAYER_ENTERING_WORLD, or GROUP_ROSTER_UPDATE for party members.
-            -- (But be warned that arena123 is also used in battlegrounds + brawls)
-            --
-            -- You probably also want to track how many times the DR has been triggered for a guid so you can get
+            -- Store some data relative to destGUID, do your stuff, etc, then make sure to wipe it all after 18s (@see DRList:GetResetTime())
+            -- You probably also want to store how many times the DR has been triggered for a guid so you can get
             -- the current DR status (immune, half, etc), @see DRLib:GetNextDR().
 
             StartYourTimer(category, destGUID)
