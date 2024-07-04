@@ -70,12 +70,12 @@ addon:SetScript("OnEvent", function(self, event)
         if eventType == "UNIT_DIED" then
             if trackedPlayers[destGUID] then
                 trackedPlayers[destGUID] = nil
-                -- You should also hide any frames used for destGUID here
+                -- You should also stop any timers/frames used for destGUID here
             end
         end
     elseif event == "PLAYER_ENTERING_WORLD" then
         trackedPlayers = {} -- Reset all data on loading screens
-        -- You should also hide frames used here
+        -- You should also stop active timers/frames here
     end
 end)
 ```
