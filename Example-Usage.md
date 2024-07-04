@@ -62,7 +62,7 @@ addon:SetScript("OnEvent", function(self, event)
                 local categories = sharedCategories or { category }
                 for i = 1, #categories do
                     -- local unitID = UnitTokenFromGUID(destGUID)
-                    StartDRTimer(categories[#i], destGUID)
+                    StartDRTimer(categories[i], destGUID)
                 end
             end
         end
@@ -70,12 +70,12 @@ addon:SetScript("OnEvent", function(self, event)
         if eventType == "UNIT_DIED" then
             if trackedPlayers[destGUID] then
                 trackedPlayers[destGUID] = nil
-                -- You should also hide any frames used for destGUID
+                -- You should also hide any frames used for destGUID here
             end
         end
     elseif event == "PLAYER_ENTERING_WORLD" then
         trackedPlayers = {} -- Reset all data on loading screens
-        -- You should also hide any frames used
+        -- You should also hide frames used here
     end
 end)
 ```
