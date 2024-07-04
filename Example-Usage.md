@@ -39,48 +39,36 @@ local function StartDRTimer(category, unitGUID)
     data.expirationTime = GetTime() + DRList:GetResetTime(category)
 
     -- Do your stuff here, start a frame timer, etc.
-    -- Then make sure to delete the data after 18 seconds / DRList:GetResetTime()
+    -- Then make sure to delete the data after 18 seconds / DRList:GetResetTime().
+    -- You might also want to delete the data on UNIT_DIED and loading screen events.
 end
+
 
 -- Register a combat log event handler
 local addon = CreateFrame("Frame")
 addon:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
-addon:RegisterEvent("PLAYER_ENTERING_WORLD")
 addon:SetScript("OnEvent", function(self, event)
-    if event == "COMBAT_LOG_EVENT_UNFILTERED" then
-        local _, eventType, _, _, _, _, _, destGUID, _, destFlags, _, spellID, _, _, auraType = CombatLogGetCurrentEventInfo()
+    local _, eventType, _, _, _, _, _, destGUID, _, destFlags, _, spellID, _, _, auraType = CombatLogGetCurrentEventInfo()
 
-        -- Check all debuffs found in the combat log
-        if auraType == "DEBUFF" then
-            -- Get the DR category or exit immediately if current debuff doesn't have a DR
-            -- (This is the unlocalized DR category name, used for API functions)
-            local category, sharedCategories = DRList:GetCategoryBySpellID(spellID)
-            if not category then return end
+    -- Check all debuffs found in the combat log
+    if auraType == "DEBUFF" then
+        -- Get the DR category or exit immediately if current debuff doesn't have a DR
+        local category, sharedCategories = DRList:GetCategoryBySpellID(spellID)
+        if not category then return end
 
-            -- Check if unit that got DR debuff is a player
-            -- You might also want to check if it's a pet / hostile / friendly unit depending on your needs
-            local isPlayer = bit.band(destFlags, COMBATLOG_OBJECT_TYPE_PLAYER) ~= 0
-            if not isPlayer then return end
+        -- Check if unit that got the debuff is a player
+        -- You might also want to check if it's a pet / hostile / friendly unit depending on your needs
+        local isPlayer = bit.band(destFlags, COMBATLOG_OBJECT_TYPE_PLAYER) ~= 0
+        if not isPlayer then return end
 
-            -- The debuff has faded or refreshed, DR timer starts
-            if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
-                local categories = sharedCategories or { category }
-                for i = 1, #categories do
-                    -- local unitID = UnitTokenFromGUID(destGUID)
-                    StartDRTimer(categories[i], destGUID)
-                end
+        -- The debuff has faded or refreshed, DR timer starts
+        if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
+            local categories = sharedCategories or { category }
+            for i = 1, #categories do
+                -- local unitID = UnitTokenFromGUID(destGUID)
+                StartDRTimer(categories[i], destGUID)
             end
         end
-
-        if eventType == "UNIT_DIED" then
-            if trackedPlayers[destGUID] then
-                trackedPlayers[destGUID] = nil
-                -- You should also stop any timers/frames used for destGUID here
-            end
-        end
-    elseif event == "PLAYER_ENTERING_WORLD" then
-        trackedPlayers = {} -- Reset all data on loading screens
-        -- You should also stop active timers/frames here
     end
 end)
 ```
