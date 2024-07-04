@@ -25,11 +25,11 @@ local function StartDRTimer(category, unitGUID)
 
     local data = trackedPlayers[unitGUID][category]
     if data.expirationTime and GetTime() >= data.expirationTime then
-        data.diminished = 0 -- Reset it back to undiminished
+        data.diminished = 1 -- Reset it back to undiminished
     end
 
     data.expirationTime = GetTime() + DRList:GetResetTime(category)
-    data.diminished = DRList:GetNextDR((data.diminished or 0) + 1, category)
+    data.diminished = DRList:NextDR(data.diminished, category)
 
     -- Do your stuff here, show a frame, etc.
     --
