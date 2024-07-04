@@ -12,6 +12,8 @@ addon.lua
 
 **addon.lua**
 
+_The following is only pseudo-code to illustrate how the lib is intended to be used. For full real world usage examples see Gladdy Classic, GladiusEx, Diminish or TellMeWhen._
+
 ```lua
 -- Get lib instance.
 local DRList = LibStub("DRList-1.0")
@@ -31,10 +33,8 @@ local function StartDRTimer(category, unitGUID)
     data.expirationTime = GetTime() + DRList:GetResetTime(category)
     data.diminished = DRList:NextDR(data.diminished, category)
 
-    -- Do your stuff here, show a frame timer, etc.
-    --
-    -- trackedPlayers[unitGUID] can now be referenced in future unit events.
-    -- Make sure too check expirationTime, any expired tables should be deleted.
+    -- Do your stuff here, start a timer, etc.
+    -- Then make sure to delete the data after 18 seconds / DRList:GetResetTime()
 end
 
 -- Register a combat log event handler
@@ -79,5 +79,3 @@ addon:SetScript("OnEvent", function(self, event)
     end
 end)
 ```
-
-The above is only pseudo code to quickly show how the lib is intended to be used. For full real world usage examples see Gladdy Classic, GladiusEx, Diminish or TellMeWhen. 
