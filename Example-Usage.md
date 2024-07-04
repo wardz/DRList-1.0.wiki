@@ -1,4 +1,8 @@
-**addon.toc**
+_The following is only pseudo-code to illustrate how the lib is intended to be used. For real world usage examples see Gladdy, GladiusEx, Diminish or TellMeWhen._
+
+***
+
+**Addon.toc**
 
 ```
 ## Interface: 80200
@@ -7,12 +11,12 @@
 libs/DRList-1.0/libs/LibStub/LibStub.lua # Only needed if LibStub is not already embedded
 libs/DRList-1.0/DRList-1.0.xml
 
-addon.lua
+Addon.lua
 ```
 
-**addon.lua**
+***
 
-_The following is only pseudo-code to illustrate how the lib is intended to be used. For real world usage examples see Gladdy Classic, GladiusEx, Diminish or TellMeWhen._
+**Addon.lua**
 
 ```lua
 -- Get lib instance.
