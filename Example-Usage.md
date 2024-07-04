@@ -12,7 +12,7 @@ addon.lua
 
 **addon.lua**
 
-_The following is only pseudo-code to illustrate how the lib is intended to be used. For full real world usage examples see Gladdy Classic, GladiusEx, Diminish or TellMeWhen._
+_The following is only pseudo-code to illustrate how the lib is intended to be used. For real world usage examples see Gladdy Classic, GladiusEx, Diminish or TellMeWhen._
 
 ```lua
 -- Get lib instance.
