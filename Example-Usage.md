@@ -31,7 +31,7 @@ local function StartDRTimer(category, unitGUID)
     data.expirationTime = GetTime() + DRList:GetResetTime(category)
     data.diminished = DRList:NextDR(data.diminished, category)
 
-    -- Do your stuff here, show a frame, etc.
+    -- Do your stuff here, show a frame timer, etc.
     --
     -- trackedPlayers[unitGUID] can now be referenced in future unit events.
     -- Make sure too check expirationTime, any expired tables should be deleted.
