@@ -32,7 +32,7 @@ local function StartOrUpdateDRTimer(drCategory, unitGUID)
     local data = trackedPlayers[unitGUID][drCategory]
 
     if data.diminished == nil or GetTime() >= (data.expirationTime or 0) then
-        data.diminished = 1 -- The very first DR application
+        data.diminished = 1 -- Set first DR application
     else
         data.diminished = DRList:NextDR(data.diminished, drCategory)
     end
@@ -66,7 +66,7 @@ addon:SetScript("OnEvent", function(self, event)
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
             local drCategories = sharedCategories or { category }
 
-            for i = 1, #drCategories do
+            for i = 1, #drCategories do -- a spell can trigger several DR categories at once
                 -- local unitID = UnitTokenFromGUID(destGUID)
                 StartOrUpdateDRTimer(drCategories[i], destGUID)
             end
