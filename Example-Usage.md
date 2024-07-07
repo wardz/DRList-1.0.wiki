@@ -25,13 +25,13 @@ local DRList = LibStub("DRList-1.0")
 -- Table for storing all DRs
 local trackedPlayers = {}
 
-local function StartDRTimer(drCategory, unitGUID)
+local function StartOrUpdateDRTimer(drCategory, unitGUID)
     trackedPlayers[unitGUID] = trackedPlayers[unitGUID] or {}
     trackedPlayers[unitGUID][drCategory] = trackedPlayers[unitGUID][drCategory] or {}
 
     local data = trackedPlayers[unitGUID][drCategory]
     if data.expirationTime and GetTime() >= data.expirationTime then
-        data.diminished = 1 -- Reset it back to undiminished
+        data.diminished = 1 -- Reset it back to undiminished if DR has expired
     else
         data.diminished = DRList:NextDR(data.diminished, drCategory)
     end
@@ -66,7 +66,7 @@ addon:SetScript("OnEvent", function(self, event)
             local drCategories = sharedCategories or { category }
             for i = 1, #drCategories do
                 -- local unitID = UnitTokenFromGUID(destGUID)
-                StartDRTimer(drCategories[i], destGUID)
+                StartOrUpdateDRTimer(drCategories[i], destGUID)
             end
         end
     end
