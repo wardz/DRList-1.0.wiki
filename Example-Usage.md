@@ -27,7 +27,7 @@ local trackedPlayers = {}
 
 local function StartOrUpdateDRTimer(drCategory, unitGUID)
     trackedPlayers[unitGUID] = trackedPlayers[unitGUID] or {}
-    trackedPlayers[unitGUID][drCategory] = trackedPlayers[unitGUID][drCategory] or {}
+    trackedPlayers[unitGUID][drCategory] = trackedPlayers[unitGUID][drCategory] or { diminished = 1 }
 
     local data = trackedPlayers[unitGUID][drCategory]
     if data.expirationTime and GetTime() >= data.expirationTime then
@@ -64,6 +64,7 @@ addon:SetScript("OnEvent", function(self, event)
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
             local drCategories = sharedCategories or { category }
+
             for i = 1, #drCategories do
                 -- local unitID = UnitTokenFromGUID(destGUID)
                 StartOrUpdateDRTimer(drCategories[i], destGUID)
