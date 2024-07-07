@@ -25,18 +25,18 @@ local DRList = LibStub("DRList-1.0")
 -- Table for storing all DRs
 local trackedPlayers = {}
 
-local function StartDRTimer(category, unitGUID)
+local function StartDRTimer(drCategory, unitGUID)
     trackedPlayers[unitGUID] = trackedPlayers[unitGUID] or {}
-    trackedPlayers[unitGUID][category] = trackedPlayers[unitGUID][category] or {}
+    trackedPlayers[unitGUID][drCategory] = trackedPlayers[unitGUID][drCategory] or {}
 
-    local data = trackedPlayers[unitGUID][category]
+    local data = trackedPlayers[unitGUID][drCategory]
     if data.expirationTime and GetTime() >= data.expirationTime then
         data.diminished = 1 -- Reset it back to undiminished
     else
-        data.diminished = DRList:NextDR(data.diminished, category)
+        data.diminished = DRList:NextDR(data.diminished, drCategory)
     end
 
-    data.expirationTime = GetTime() + DRList:GetResetTime(category)
+    data.expirationTime = GetTime() + DRList:GetResetTime(drCategory)
 
     -- Do your stuff here, start a frame timer, etc.
     -- Then make sure to delete the data after 18 seconds / DRList:GetResetTime().
@@ -63,10 +63,10 @@ addon:SetScript("OnEvent", function(self, event)
 
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
-            local categories = sharedCategories or { category }
-            for i = 1, #categories do
+            local drCategories = sharedCategories or { category }
+            for i = 1, #drCategories do
                 -- local unitID = UnitTokenFromGUID(destGUID)
-                StartDRTimer(categories[i], destGUID)
+                StartDRTimer(drCategories[i], destGUID)
             end
         end
     end
