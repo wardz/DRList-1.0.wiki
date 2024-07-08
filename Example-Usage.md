@@ -31,8 +31,8 @@ local function StartOrUpdateDRTimer(drCategory, unitGUID)
 
     local data = trackedPlayers[unitGUID][drCategory]
 
-    if data.diminished == nil or GetTime() >= (data.expirationTime or 0) then
-        data.diminished = 1 -- Set first DR application
+    if data.diminished == nil or GetTime() >= (data.expirationTime or 0) then -- is nil or DR expired
+        data.diminished = 1
     else
         data.diminished = DRList:NextDR(data.diminished, drCategory)
     end
