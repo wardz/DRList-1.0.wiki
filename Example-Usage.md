@@ -58,15 +58,16 @@ addon:SetScript("OnEvent", function(self, event)
         if not category then return end
 
         -- Check if unit that got the debuff is a player
-        -- You might also want to check if it's a pet / hostile / friendly unit depending on your needs
+        -- You might also want to check if it's a hostile or friendly unit depending on your needs
         local isPlayer = bit.band(destFlags, COMBATLOG_OBJECT_TYPE_PLAYER) ~= 0
         if not isPlayer then return end
+        -- for PvE too: if not isPlayer and not DRList:IsPvECategory(category) then return end
 
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
             local drCategories = sharedCategories or { category }
 
-            for i = 1, #drCategories do -- a spell can trigger several DR categories at once
+            for i = 1, #drCategories do -- A debuff can trigger several DR categories at once
                 -- local unitID = UnitTokenFromGUID(destGUID)
                 StartOrUpdateDRTimer(drCategories[i], destGUID)
             end
