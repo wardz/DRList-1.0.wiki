@@ -40,8 +40,8 @@ local function StartOrUpdateDRTimer(drCategory, unitGUID)
     data.expirationTime = GetTime() + DRList:GetResetTime(drCategory)
 
     -- Do your stuff here, start a frame timer, etc.
-    -- Then make sure to delete the data after 18 seconds / DRList:GetResetTime().
-    -- You might also want to delete the data on UNIT_DIED and loading screen events.
+    -- Then make sure to delete the category data after 18 seconds / DRList:GetResetTime().
+    -- You might also want to delete all data on UNIT_DIED and loading screen events.
     -- (trackedPlayers[unitGUID] can be referenced in future unit events, make sure to check the expiration time per category)
 end
 
@@ -67,9 +67,9 @@ addon:SetScript("OnEvent", function(self, event)
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
             local drCategories = sharedCategories or { category }
+            --local unitID = UnitTokenFromGUID(destGUID)
 
             for i = 1, #drCategories do -- A debuff can trigger several DR categories at once
-                -- local unitID = UnitTokenFromGUID(destGUID)
                 StartOrUpdateDRTimer(drCategories[i], destGUID)
             end
         end
