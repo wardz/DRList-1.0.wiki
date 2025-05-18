@@ -10,5 +10,5 @@
   E.g `DRData.categoryNames` to `DRList.categoryNames.retail`. The only exception for this is the spell list table.  
   **Consider using the corresponding API functions instead.**
 - `DRList:IterateSpells()` will iterate through every single DR spell rank in Classic expansions. Check the spell names if you don't want duplicates.
-- `DRList:GetSpellCategory(x)` now has an optional [second return value](https://wardz.github.io/DRList-1.0/#Lib:GetCategoryBySpellID) for spells with shared DRs.
-  - `DRList.spellList[spellID]` returns a `table` instead of a `string` for spellIds with shared DRs.
+- `DRList:GetSpellCategory(x)` now has an optional [second return value](https://wardz.github.io/DRList-1.0/#Lib:GetCategoryBySpellID) for spellIDs with shared DRs.
+  - `DRList.spellList[spellID]` returns a `table` instead of a `string` for spellIDs with shared DRs.
