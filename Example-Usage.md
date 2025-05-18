@@ -66,11 +66,18 @@ addon:SetScript("OnEvent", function(self, event)
 
         -- The debuff has faded or refreshed, DR timer starts
         if eventType == "SPELL_AURA_REMOVED" or eventType == "SPELL_AURA_REFRESH" then
-            local drCategories = sharedCategories or { category }
             --local unitID = UnitTokenFromGUID(destGUID)
 
-            for i = 1, #drCategories do -- A debuff can trigger several DR categories at once
-                StartOrUpdateDRTimer(drCategories[i], destGUID)
+            -- Trigger main DR category
+            StartOrUpdateDRTimer(category, destGUID)
+
+            -- Trigger any shared DR categories
+            if sharedCategories then
+                for i = 1, #sharedCategories do
+                    if sharedCategories[i] ~= category then
+                        StartOrUpdateDRTimer(sharedCategories[i], destGUID)
+                    end
+                end
             end
         end
     end
