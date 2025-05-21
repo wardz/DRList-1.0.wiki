@@ -47,7 +47,7 @@ local function StartOrUpdateDRTimer(drCategory, unitGUID)
     -- You might also want to delete all data on UNIT_DIED and loading screen events.
     --
     -- trackedPlayers[unitGUID] can now be referenced in future unit events, e.g 'PLAYER_TARGET_CHANGED',
-    -- but make sure to check the expiration time per category & delete any expired data.
+    -- but make sure to check the expiration time per category & delete any expired data if needed.
 end
 
 
