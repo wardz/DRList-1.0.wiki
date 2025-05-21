@@ -45,7 +45,9 @@ local function StartOrUpdateDRTimer(drCategory, unitGUID)
     -- Do your stuff here, start a frame timer, etc.
     -- Then make sure to delete the category data after 18 seconds (DRList:GetResetTime()).
     -- You might also want to delete all data on UNIT_DIED and loading screen events.
-    -- (trackedPlayers[unitGUID] can be referenced in future unit events, but make sure to check the expiration time per category)
+    --
+    -- trackedPlayers[unitGUID] can now be referenced in future unit events, e.g 'PLAYER_TARGET_CHANGED',
+    -- but make sure to check the expiration time per category & delete any expired data.
 end
 
 
