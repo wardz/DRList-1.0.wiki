@@ -5,11 +5,11 @@ _The following is only pseudo-code to illustrate how the lib is intended to be u
 **Addon.toc**
 
 ```
-## Interface: 80200
+## Interface: 110105
 ## Title: Your AddOn
 
-libs/DRList-1.0/libs/LibStub/LibStub.lua # Only needed if LibStub is not already embedded
-libs/DRList-1.0/DRList-1.0.xml
+Libs/DRList-1.0/libs/LibStub/LibStub.lua # Only needed if LibStub is not already embedded
+Libs/DRList-1.0/DRList-1.0.xml
 
 Addon.lua
 ```
@@ -26,30 +26,32 @@ local DRList = LibStub("DRList-1.0")
 local trackedPlayers = {}
 
 local function StartOrUpdateDRTimer(drCategory, unitGUID)
+    -- Create or update DR tables for unit
     trackedPlayers[unitGUID] = trackedPlayers[unitGUID] or {}
     trackedPlayers[unitGUID][drCategory] = trackedPlayers[unitGUID][drCategory] or {}
 
     local data = trackedPlayers[unitGUID][drCategory]
 
+    -- Set how many times the DR category has been applied so far
     if data.diminished == nil or GetTime() >= (data.expirationTime or 0) then -- is nil or DR expired
         data.diminished = 1
     else
         data.diminished = DRList:NextDR(data.diminished, drCategory)
     end
 
+    -- Set DR category expiration time
     data.expirationTime = GetTime() + DRList:GetResetTime(drCategory)
 
     -- Do your stuff here, start a frame timer, etc.
-    -- Then make sure to delete the category data after 18 seconds / DRList:GetResetTime().
+    -- Then make sure to delete the category data after 18 seconds (DRList:GetResetTime()).
     -- You might also want to delete all data on UNIT_DIED and loading screen events.
-    -- (trackedPlayers[unitGUID] can be referenced in future unit events, make sure to check the expiration time per category)
+    -- (trackedPlayers[unitGUID] can be referenced in future unit events, but make sure to check the expiration time per category)
 end
 
 
--- Register a combat log event handler
-local addon = CreateFrame("Frame")
-addon:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
-addon:SetScript("OnEvent", function(self, event)
+-- Setup a combat log event handler.
+-- Technically, you could use the 'UNIT_AURA' event instead, but it won't track auras on non-targeted units.
+EventRegistry:RegisterFrameEventAndCallback("COMBAT_LOG_EVENT_UNFILTERED", function()
     local _, eventType, _, _, _, _, _, destGUID, _, destFlags, _, spellID, _, _, auraType = CombatLogGetCurrentEventInfo()
 
     -- Check all debuffs found in the combat log
