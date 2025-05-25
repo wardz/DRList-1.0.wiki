@@ -6,8 +6,8 @@
 
 **Internal Notes:**
 - If you're referencing the lib's internal tables **directly**, you must now include the current [expansion](https://github.com/wardz/DRList-1.0/blob/2cd8c6758e512e60430729c88b649443580abe58/DRList-1.0/DRList-1.0.lua#L128) as an additional table subkey.  
-  E.g: `DRData.categoryNames.root` to `DRList.categoryNames[DRList.gameExpansion].root`. The only exception for this is the spell list table.
-- Some functions have been renamed, but their original names remain available as aliases for backward compatibility.
+  E.g: `DRList.categoryNames.root` to `DRList.categoryNames[DRList.gameExpansion].root`. The only exception for this is the spell list table.
+- Some functions and tables have been renamed, but their original names remain available as aliases for backward compatibility.
 
 #### API Notes ####
 - `DRList:IterateSpells()` will iterate through every single spell rank in Classic expansions. Check the spell names if you don't want duplicates.
