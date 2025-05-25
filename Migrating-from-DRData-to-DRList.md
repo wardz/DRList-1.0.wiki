@@ -12,3 +12,4 @@
 - `DRList:IterateSpells()` will iterate through every single spell rank in Classic expansions. Check the spell names if you don't want duplicates.
 - `DRList:GetSpellCategory(x)` now has an optional [second return value](https://wardz.github.io/DRList-1.0/#Lib:GetCategoryBySpellID) for spellIDs with shared DRs.
   - `DRList.spellList[spellID]` returns a `table` instead of a `string` for spellIDs with shared DRs.
+- Use `DRList:GetResetTime(category)` and `DRList:NextDR(category)` instead of hardcoded values, as durations may now differ by category and game expansion.
