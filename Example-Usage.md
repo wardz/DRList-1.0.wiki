@@ -1,4 +1,4 @@
-_The following is only pseudo-code to illustrate how the lib is intended to be used. For real world usage examples see Gladdy, GladiusEx, Diminish or TellMeWhen._
+_The following is only example code to illustrate how the lib is intended to be used. For real world usage examples see Gladdy, GladiusEx, Diminish or TellMeWhen._
 
 ***
 
