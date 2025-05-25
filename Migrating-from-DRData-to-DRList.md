@@ -1,5 +1,3 @@
-### Migrating from DRData to DRList
-
 **To Quickly Get It Working:**
 
 1. Any references to `DRData` must be changed to `DRList`. *Updating the LibStub call is usually enough.*
